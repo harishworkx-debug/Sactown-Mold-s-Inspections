@@ -9,6 +9,7 @@ import ContactPage from "./pages/ContactPage";
 import GuidePage, { guides } from "./pages/GuidePage";
 import Home from "./pages/Home";
 import LocationPage from "./pages/LocationPage";
+import LocationsPage from "./pages/LocationsPage";
 import NotFound from "./pages/NotFound";
 import ServicePage from "./pages/ServicePage";
 
@@ -61,6 +62,8 @@ function Router() {
       <Route path="/air-quality-testing-sacramento-ca"><Redirect to="/indoor-air-quality-sacramento-ca" replace /></Route>
       {serviceRoutes.map(([path, slug]) => <Route key={path} path={path}><ServicePage slug={slug} /></Route>)}
       {areaRoutes.map(([path, slug]) => <Route key={path} path={path}><LocationPage slug={slug} /></Route>)}
+      <Route path="/locations"><LocationsPage /></Route>
+      <Route path="/locations/:group">{(params) => <LocationsPage groupSlug={params.group} />}</Route>
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
